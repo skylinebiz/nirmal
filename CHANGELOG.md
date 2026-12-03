@@ -5,6 +5,21 @@ All notable changes to Nirmal are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/): MAJOR for breaking changes, MINOR for backward-compatible features, and PATCH for backward-compatible fixes.
 
 
+## [5.5.0] - 2026-12-03
+
+### Added
+
+- Delivery Note now has a Reference No field, shown as Ref. No. on the Delivery Note Form print.
+- Delivery Note Item now has Invoice No and Date fields, shown in the Invoice No / Date / Amount column of the Delivery Note Form print.
+
+### Changed
+
+- Delivery Note Form print now takes the Invoice No and Date from each item's own fields instead of the linked Sales Invoice or Override Sales Invoice No.
+
+### Fixed
+
+- Delivery Note Form print preview no longer stretches the company logo; it now matches the PDF, with more space between the logo and the Ref. No. table.
+
 ## [5.4.0] - 2026-10-05
 
 ### Changed
