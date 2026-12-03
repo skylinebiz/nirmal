@@ -72,15 +72,16 @@
 {% set company = frappe.get_doc("Company", doc.company) %}
 
 {% if company.company_logo %}
-<img src="{{ company.company_logo }}" style="height:70px;">
+<div style="margin-bottom:20px;">
+    <img src="{{ company.company_logo }}"
+         style="height:70px !important; width:auto !important; max-width:100%; display:block; margin:0;">
+</div>
 {% endif %}
-
-<br>
 
 <table class="border" style="width:55%;">
     <tr>
         <td width="30%"><b>Ref. No.</b></td>
-        <td>{{ doc.custom_quotation_no or "" }}</td>
+        <td>{{ doc.custom_nirmal_reference_no or "" }}</td>
     </tr>
 
     <tr>
@@ -175,19 +176,19 @@ details.
 
         <td>
 
-            Invoice No.<br>
+            Invoice No. :<br>
 
-            {{ doc.custom_override_sales_invoice_no or item.against_sales_invoice or "" }}
-
+            <!-- {{ doc.custom_override_sales_invoice_no or item.against_sales_invoice or "" }} -->
+            {{ item.custom_nirmal_invoice_no }}
             <br>
 
             Dated :
-
-            {% if doc.custom_override_sales_invoice_no %}
+            {{ frappe.utils.formatdate(item.custom_nirmal_date) }}
+            <!-- {% if doc.custom_override_sales_invoice_no %}
             {{ frappe.utils.formatdate(doc.posting_date) }}
             {% elif item.against_sales_invoice %}
             {{ frappe.utils.formatdate(item.creation) }}
-            {% endif %}
+            {% endif %} -->
 
             <br>
 
